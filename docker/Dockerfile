@@ -13,7 +13,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-humble-rviz2 \
     software-properties-common \
     ros-humble-rmw-cyclonedds-cpp \
-    ffmpeg
+    ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
 
 # Install specific numpy version first
 RUN pip install 'numpy<2.0.0'
@@ -28,8 +29,11 @@ COPY . /ros2_ws/src
 RUN cd src && pip install -r requirements.txt
 
 # Install ROS dependencies
-RUN . /opt/ros/${ROS_DISTRO}/setup.sh && \
-    rosdep install --from-paths src --ignore-src -r -y
+RUN cd /ros2_ws && . /opt/ros/${ROS_DISTRO}/setup.sh && \
+    apt-get update && \
+    rosdep update && \
+    rosdep install --from-paths src --ignore-src -r -y && \
+    rm -rf /var/lib/apt/lists/*
 
 # Build the workspace
 RUN . /opt/ros/${ROS_DISTRO}/setup.sh && \
@@ -53,4 +57,5 @@ RUN sed --in-place --expression \
       '$isource "/ros2_ws/install/setup.bash"' \
       /ros_entrypoint.sh
 
-CMD ["ros2", "launch", "go2_robot_sdk", "robot.launch.py"]
+# CMD ["ros2", "launch", "go2_robot_sdk", "robot.launch.py"]
+CMD ["bash"]

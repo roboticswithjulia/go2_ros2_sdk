@@ -5,6 +5,8 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile
+      args:
+        BUILDKIT_INLINE_CACHE: 1
     environment:
       - ROBOT_IP=${ROBOT_IP} 
       - CONN_TYPE=${CONN_TYPE:-webrtc}
@@ -14,6 +16,10 @@ services:
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix  # X11 forwarding
       - ${HOME}/.Xauthority:/root/.Xauthority:rw
+      - ..:/ros2_ws/src
+    working_dir: "/ros2_ws"
+    stdin_open: true
+    tty: true
     network_mode: "host"  # Required for ROS2 discovery and robot communication
     privileged: true  # Required for hardware access
     devices:

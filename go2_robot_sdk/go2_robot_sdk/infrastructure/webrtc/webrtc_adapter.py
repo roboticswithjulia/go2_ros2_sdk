@@ -151,6 +151,71 @@ class WebRTCAdapter(IRobotDataReceiver, IRobotController):
         except Exception as e:
             logger.error(f"Error sending stand down command: {e}")
 
+    def send_sit_command(self, robot_id: str) -> None:
+        """Send sit command"""
+        try:
+            sit_cmd = gen_command(ROBOT_CMD["Sit"])
+            self.send_command(robot_id, sit_cmd)
+        except Exception as e:
+            logger.error(f"Error sending sit command: {e}")
+    
+    def hello_command(self, robot_id: str) -> None:
+        """Hello command"""
+        try:
+            hello_cmd = gen_command(ROBOT_CMD["Hello"])
+            self.send_command(robot_id, hello_cmd)
+        except Exception as e:
+            logger.error(f"Error sending hello command: {e}")
+    
+    def stretch_command(self, robot_id: str) -> None:
+        """Stretch command"""
+        try:
+            stretch_cmd = gen_command(ROBOT_CMD["Stretch"])
+            self.send_command(robot_id, stretch_cmd)
+        except Exception as e:
+            logger.error(f"Error sending stretch command: {e}")
+
+    def dance_1_command(self, robot_id: str) -> None:
+        """Dance 1 command"""
+        try:
+            dance_1_cmd = gen_command(ROBOT_CMD["Dance1"])
+            self.send_command(robot_id, dance_1_cmd)
+        except Exception as e:
+            logger.error(f"Error dance 1 command: {e}")
+
+    def dance_2_command(self, robot_id: str) -> None:
+        """Dance 2 command"""
+        try:
+            dance_2_cmd = gen_command(ROBOT_CMD["Dance2"])
+            self.send_command(robot_id, dance_2_cmd)
+        except Exception as e:
+            logger.error(f"Error dance 2 command: {e}")
+
+    def front_jump_command(self, robot_id: str) -> None:
+        """Front jump command"""
+        try:
+            front_jump_cmd = gen_command(ROBOT_CMD["FrontJump"])
+            self.send_command(robot_id, front_jump_cmd)
+        except Exception as e:
+            logger.error(f"Error front jump command: {e}")
+
+    def front_pounce_command(self, robot_id: str) -> None:
+        """Front pounce command"""
+        try:
+            front_pounce_cmd = gen_command(ROBOT_CMD["FrontPounce"])
+            self.send_command(robot_id, front_pounce_cmd)
+        except Exception as e:
+            logger.error(f"Error front pounce command: {e}")
+
+    def stop_move_command(self, robot_id: str) -> None:
+        """Stop move command"""
+        try:
+            stop_move_cmd = gen_command(ROBOT_CMD["StopMove"])
+            self.send_command(robot_id, stop_move_cmd)
+        except Exception as e:
+            logger.error(f"Error stop move command: {e}")
+
+
     def send_webrtc_request(self, robot_id: str, api_id: int, parameter: Any, topic: str) -> None:
         """Send WebRTC request"""
         try:

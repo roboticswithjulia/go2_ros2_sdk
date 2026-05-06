@@ -8,8 +8,43 @@ class IRobotController(ABC):
     """Interface for robot control operations"""
 
     @abstractmethod
+    def dance_1_command(self, robot_id: str) -> None:
+        """Dance 1 command"""
+        pass
+
+    @abstractmethod
+    def dance_2_command(self, robot_id: str) -> None:
+        """Dance 2 command"""
+        pass
+
+    @abstractmethod
+    def front_jump_command(self, robot_id: str) -> None:
+        """Front jump command"""
+        pass
+
+    @abstractmethod
+    def front_pounce_command(self, robot_id: str) -> None:
+        """Front pounce command"""
+        pass
+
+    @abstractmethod
+    def hello_command(self, robot_id: str) -> None:
+        """Hello command"""
+        pass 
+
+    @abstractmethod
     def send_movement_command(self, robot_id: str, x: float, y: float, z: float) -> None:
         """Send movement command to robot"""
+        pass
+
+    @abstractmethod
+    def send_sit_command(self, robot_id: str) -> None:
+        """Send sit command"""
+        pass        
+
+    @abstractmethod
+    def send_stand_down_command(self, robot_id: str) -> None:
+        """Send stand down command"""
         pass
 
     @abstractmethod
@@ -18,8 +53,13 @@ class IRobotController(ABC):
         pass
 
     @abstractmethod
-    def send_stand_down_command(self, robot_id: str) -> None:
-        """Send stand down command"""
+    def stop_move_command(self, robot_id: str) -> None:
+        """Stop move command"""
+        pass
+
+    @abstractmethod
+    def stretch_command(self, robot_id: str) -> None:
+        """Stretch command"""
         pass
 
     @abstractmethod

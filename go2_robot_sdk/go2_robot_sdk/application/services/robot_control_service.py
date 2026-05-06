@@ -48,13 +48,45 @@ class RobotControlService:
         """Process joystick commands"""
         try:
             if joy_buttons and len(joy_buttons) > 1:
-                if joy_buttons[1]:  # Stand down
+                if joy_buttons[12]:  # Stand down
                     self.controller.send_stand_down_command(robot_id)
                     logger.info(f"Stand down command sent to robot {robot_id}")
                 
-                elif joy_buttons[0]:  # Stand up
+                elif joy_buttons[11]:  # Stand up
                     self.controller.send_stand_up_command(robot_id)
                     logger.info(f"Stand up command sent to robot {robot_id}")
+
+                elif joy_buttons[13]: # Sit
+                    self.controller.send_sit_command(robot_id)
+                    logger.info(f"Sit command sent to robot {robot_id}")      
+
+                elif joy_buttons[1]: # Hello
+                    self.controller.hello_command(robot_id)
+                    logger.info(f"Hello command sent to robot {robot_id}") 
+
+                elif joy_buttons[2]: # Stretch
+                    self.controller.stretch_command(robot_id)
+                    logger.info(f"Stretch command sent to robot {robot_id}")
+     
+                elif joy_buttons[3]: # Dance 1
+                    self.controller.dance_1_command(robot_id)
+                    logger.info(f"Dance 1 command sent to robot {robot_id}")     
+
+                elif joy_buttons[0]: # Dance 2
+                    self.controller.dance_2_command(robot_id)
+                    logger.info(f"Dance 2 command sent to robot {robot_id}") 
+    
+                elif joy_buttons[4]: # Front Jump
+                    self.controller.front_jump_command(robot_id)
+                    logger.info(f"Front Jump command sent to robot {robot_id}") 
+
+                elif joy_buttons[6]: # Front Pounce
+                    self.controller.front_pounce_command(robot_id)
+                    logger.info(f"Front Pounce command sent to robot {robot_id}") 
+
+                elif joy_buttons[15]: # Stop Move
+                    self.controller.stop_move_command(robot_id)
+                    logger.info(f"Stop move command sent to robot {robot_id}")                                   
 
         except Exception as e:
             logger.error(f"Error handling joy command: {e}")
